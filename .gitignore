@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.jax-cache/
+# Not committed: the checks install the newest flexpydcm on PyPI, as Colab does.
+uv.lock
+colab-output/
