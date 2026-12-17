@@ -1,0 +1,51 @@
+[project]
+name = "flexpydcm-tutorials"
+version = "0"
+description = "Tutorial notebooks for flexpydcm"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+# What the notebooks need on Colab: flexpydcm from PyPI (Colab ships matplotlib) and the reader of
+# R data files.
+dependencies = [
+    "flexpydcm",
+    "matplotlib>=3.8",
+    "rdata>=0.11",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+    "nbconvert>=7",
+    "ipykernel>=6",
+]
+
+# Not a package: only an environment for running and checking the notebooks.
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs the code of a notebook (fits the models, some download their data)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "D"]
+ignore = [
+    "RUF001", "RUF002", "RUF003",  # allow Japanese / math characters in strings and comments
+    "N803", "N806",                # allow math-style capital names (Q, J, ...)
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.ruff.lint.isort]
+# Sort flexpydcm after the third-party imports.
+known-first-party = ["flexpydcm"]
