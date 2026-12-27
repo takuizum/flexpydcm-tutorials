@@ -24,6 +24,17 @@ profiles, but each notebook runs on its own.
 | [6. Comparing groups and DIF](notebooks/06_multigroup_dif.ipynb) | Multiple-group models (a distribution of the attributes per group); comparing attribute prevalences; DIF by the Wald and likelihood ratio tests; group-specific item parameters; what the comparison owes to the anchor items; scoring by group | TIMSS 2011 grade 4 mathematics, Austria: 1010 students, 47 items, boys and girls (`data.timss11.G4.AUT.part` from the R package CDM) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/06_multigroup_dif.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/06_multigroup_dif.ja.ipynb) |
 | [7. Variational Bayes](notebooks/07_variational_bayes.ipynb) | What variational Bayes estimates (conjugate priors, mean-field approximation, ELBO); posterior means and standard deviations; comparison with maximum likelihood; small samples and boundary estimates; sensitivity to the priors; model comparison with the ELBO; scoring | ECPE and subsamples of it | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/07_variational_bayes.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/07_variational_bayes.ja.ipynb) |
 | [8. Classifying without a model (small samples)](notebooks/08_nonparametric.ipynb) | NPC and GNPC: ideal responses, Hamming and weighted Hamming distance, ties and seeds; comparison with EM in small samples on real and simulated data, and when the nonparametric methods fail | ECPE, fraction subtraction, simulated data (DINA, A-CDM) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/08_nonparametric.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/08_nonparametric.ja.ipynb) |
+| [9. Longitudinal data](notebooks/09_longitudinal.ipynb) | The hidden Markov DCM: learning and forgetting between time points; independent, homogeneous and no-forgetting transitions compared; why changes should not be counted from separate classifications; measurement invariance and leaked items; missed time points | Simulated data (15 items, 3 attributes, 3 time points, 1000 students) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/09_longitudinal.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/09_longitudinal.ja.ipynb) |
+| [10. Multiple-choice items](notebooks/10_multiple_choice.ipynb) | An option-level Q-matrix and the MC-DINA model; what the chosen option adds to right or wrong; finding mistakes in the coding of the options; small samples with variational Bayes and MC-NPC; wrong options without codes | Simulated data (12 items with 4 options, 3 attributes) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/10_multiple_choice.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/10_multiple_choice.ja.ipynb) |
+
+## Case studies
+
+One data set, analysed from beginning to end. A case study explains the methods briefly and spends its words on the
+decisions; the tutorials have the details.
+
+| Case study | What it covers | Data | Open |
+|---|---|---|---|
+| [A grammar test, from the Q-matrix to the report](notebooks/ecpe.ipynb) | Checking the Q-matrix; choosing the item model and an attribute hierarchy together; absolute fit and item pairs; classification accuracy and what it allows to report; a report for the group and for one examinee; how far the results depend on the decisions | ECPE (as in tutorial 0) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/ecpe.ipynb) [日本語](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/ecpe.ja.ipynb) |
 
 ## Notes
 
@@ -32,10 +43,11 @@ profiles, but each notebook runs on its own.
   notebooks download nothing. Tutorial 6 downloads the TIMSS data from the CRAN mirror of the R
   package CDM and reads them with [rdata](https://pypi.org/project/rdata/), which its first cell
   installs. Those data are not distributed with flexpydcm or with this repository.
-- Where a notebook uses simulated data, it says so, and the seed is fixed.
+- Where a notebook uses simulated data, it says so, and the seed is fixed. flexpydcm has no longitudinal data
+  and no multiple-choice data with coded options, so tutorials 9 and 10 use simulated data only.
 - The notebooks report what the analyses show, including where a method does not work well on
   these data.
-- Each tutorial takes a minute or two on Colab's CPU, part of it compiling the models the first
+- Each notebook takes a minute or two on Colab's CPU, part of it compiling the models the first
   time they are fitted.
 - The [README of flexpydcm](https://github.com/takuizum/flexpydcm#readme) lists every feature and
   how each was checked against R. The references are at the end of each notebook.
