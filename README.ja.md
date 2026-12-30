@@ -23,6 +23,17 @@
 | [6. 群の比較と DIF](notebooks/06_multigroup_dif.ja.ipynb) | 多母集団モデル（群ごとの属性の分布）、習得率の群間比較、Wald 検定と尤度比検定による DIF の検出、群別の項目パラメータ、比較がアンカー項目に依存すること、群を考慮した採点 | TIMSS 2011 の小学 4 年生の算数（オーストリア）: 1010 人、47 項目、男女（R の CDM パッケージの `data.timss11.G4.AUT.part`） | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/06_multigroup_dif.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/06_multigroup_dif.ipynb) |
 | [7. 変分ベイズ](notebooks/07_variational_bayes.ja.ipynb) | 変分ベイズが推定するもの（共役事前分布、平均場近似、ELBO）、事後平均と事後標準偏差、最尤推定との比較、小標本と境界の推定値、事前分布への感度、ELBO によるモデル比較、採点 | ECPE とその部分標本 | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/07_variational_bayes.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/07_variational_bayes.ipynb) |
 | [8. モデルを使わない分類（小さい標本）](notebooks/08_nonparametric.ja.ipynb) | NPC と GNPC: 理想反応、ハミング距離と重み付きハミング距離、同順位とシード、小標本での EM との比較（実データと生成データ）、ノンパラメトリックな方法がうまく働かない場合 | ECPE、分数の引き算、生成データ（DINA、A-CDM） | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/08_nonparametric.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/08_nonparametric.ipynb) |
+| [9. 縦断データ](notebooks/09_longitudinal.ja.ipynb) | 隠れマルコフ DCM: 時点間の習得と忘却、独立・均一・忘却なしの遷移の比較、別々の分類から変化を数えてはいけない理由、測定不変性と漏れた項目、一部の時点の欠席 | 生成データ（15 項目、3 属性、3 時点、1000 人） | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/09_longitudinal.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/09_longitudinal.ipynb) |
+| [10. 多肢選択式の項目](notebooks/10_multiple_choice.ja.ipynb) | 選択肢ごとの Q 行列と MC-DINA モデル、選んだ選択肢が正誤に付け加える情報、選択肢の符号づけの誤りの見つけ方、変分ベイズと MC-NPC による小標本の分析、誤答に符号がない場合 | 生成データ（4 つの選択肢を持つ 12 項目、3 属性） | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/10_multiple_choice.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/10_multiple_choice.ipynb) |
+
+## ケーススタディ
+
+1 つのデータを最初から最後まで分析する。手法の説明は短くし、どう判断するかに重点を置く。手法の詳細はチュートリアルに
+ある。
+
+| ケーススタディ | 内容 | データ | 開く |
+|---|---|---|---|
+| [文法テストを Q 行列の点検から報告まで分析する](notebooks/ecpe.ja.ipynb) | Q 行列の点検、項目モデルと属性の階層を合わせた選択、絶対的な適合度と項目対、分類の正確さと報告できること、集団と 1 人の受検者への報告、結果が判断にどのくらい依存するか | ECPE（チュートリアル 0 と同じ） | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/ecpe.ja.ipynb) [English](https://colab.research.google.com/github/takuizum/flexpydcm-tutorials/blob/main/notebooks/ecpe.ipynb) |
 
 ## 補足
 
@@ -31,9 +42,10 @@
   何もダウンロードしない。チュートリアル 6 は、TIMSS のデータを R の CDM パッケージの CRAN のミラーから
   ダウンロードし、[rdata](https://pypi.org/project/rdata/) で読む（最初のセルがインストールする）。このデータは
   flexpydcm にもこのリポジトリにも同梱していない。
-- 生成データを使うノートブックは、そのことを本文に書き、シードを固定している。
+- 生成データを使うノートブックは、そのことを本文に書き、シードを固定している。flexpydcm には縦断データと、
+  選択肢に符号の付いた多肢選択式のデータが同梱されていないので、チュートリアル 9 と 10 は生成データだけを使う。
 - ノートブックは分析が示すことをそのまま書く。このデータで手法がうまく働かない場合も含む。
-- チュートリアルは、Colab の CPU でそれぞれ 1〜2 分で終わる。その一部は、初めて推定するときにモデルをコンパイルする
+- ノートブックは、Colab の CPU でそれぞれ 1〜2 分で終わる。その一部は、初めて推定するときにモデルをコンパイルする
   時間である。
 - flexpydcm のすべての機能と、それぞれを R とどう照合したかは
   [flexpydcm の README](https://github.com/takuizum/flexpydcm/blob/main/README.ja.md) にある。文献は各ノートブックの
